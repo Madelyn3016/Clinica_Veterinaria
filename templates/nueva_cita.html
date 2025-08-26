@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva Cita{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h3><i class="bi bi-calendar-plus"></i> Programar Nueva Cita</h3>
+    </div>
+    <div class="card-body">
+        <form method="POST" class="needs-validation" novalidate>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="fecha" class="form-label required-field">Fecha</label>
+                    <input type="date" class="form-control" id="fecha" name="fecha" required>
+                    <div class="invalid-feedback">
+                        Por favor seleccione una fecha válida.
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label for="hora" class="form-label required-field">Hora</label>
+                    <input type="time" class="form-control" id="hora" name="hora" min="08:00" max="18:00" required>
+                    <div class="invalid-feedback">
+                        La clínica está abierta de 8:00 a 18:00.
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="mascota_id" class="form-label required-field">Mascota</label>
+                <select class="form-select" id="mascota_id" name="mascota_id" required>
+                    <option value="">Seleccione una mascota...</option>
+                    {% for mascota in mascotas %}
+                    <option value="{{ mascota.id }}">
+                        {{ mascota.nombre }} ({{ mascota.especie }})
+                        {% if mascota.dueño_nombre %} - Dueño: {{ mascota.dueño_nombre }}{% endif %}
+                    </option>
+                    {% endfor %}
+                </select>
+                <div class="invalid-feedback">
+                    Por favor seleccione una mascota.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="veterinario" class="form-label">Veterinario</label>
+                <input type="text" class="form-control" id="veterinario" name="veterinario" placeholder="Nombre del veterinario" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="descripcion" class="form-label">Descripción</label>
+                <textarea class="form-control" id="descripcion" name="descripcion" rows="3"></textarea>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="/citas" class="btn btn-secondary me-md-2">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Guardar Cita
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+<script>
+    // Validación de formulario
+    (function () {
+        'use strict'
+        const forms = document.querySelectorAll('.needs-validation')
+        
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+    
+    // Configuración de Flatpickr para fechas
+    flatpickr("#fecha", {
+        locale: "es",
+        minDate: "today",
+        dateFormat: "Y-m-d",
+        disable: [
+            function(date) {
+                return (date.getDay() === 0); // Deshabilitar domingos
+            }
+        ]
+    });
+</script>
+{% endblock %}

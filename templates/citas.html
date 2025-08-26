@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Citas</h1>
+    <p>Lista de citas registradas en VetHappy</p>
+    <table class="table table-striped table-hover align-middle shadow-sm rounded">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Paciente</th>
+                <th>Veterinario</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cita in citas %}
+            <tr>
+                <td>{{ cita.id }}</td>
+                <td>{{ cita.fecha }}</td>
+                <td>{{ cita.hora }}</td>
+                <td>{{ cita.mascota_nombre }}</td>
+                <td>{{ cita.veterinario }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/citas/nueva">Agregar nueva cita</a>
+    
+{% endblock %}

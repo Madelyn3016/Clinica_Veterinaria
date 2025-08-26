@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="background: #f8fafc; border-radius: 16px; box-shadow: 0 2px 16px #e0e7ef;">
+    <div class="row align-items-center mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold" style="color: #2d3a4b;">Bienvenido a <span style="color: #4fc3f7;">VetHappy</span></h1>
+            <p class="lead" style="color: #5c6f7c;">Su clínica veterinaria de confianza para el cuidado de sus mascotas.</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=400&q=80" alt="Mascotas felices" class="img-fluid rounded shadow" style="max-height: 140px;">
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm" style="background: #e3f2fd;">
+                <div class="card-body text-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Mascotas" width="48" class="mb-2">
+                    <h5 class="card-title" style="color: #1976d2;">Partes de un pc</h5>
+                    <h2 class="card-text fw-bold" style="color: #1565c0;">{{ mascotas }}</h2>
+                    <a href="/mascotas" class="btn btn-outline-primary btn-sm mt-2">Ver todas</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm" style="background: #fffde7;">
+                <div class="card-body text-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="Citas" width="48" class="mb-2">
+                    <h5 class="card-title" style="color: #f9a825;">Citas Hoy</h5>
+                    <h2 class="card-text fw-bold" style="color: #fbc02d;">{{ citas_hoy }}</h2>
+                    <a href="/citas" class="btn btn-outline-warning btn-sm mt-2">Ver citas</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm" style="background: #e8f5e9;">
+                <div class="card-body text-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Tratamientos" width="48" class="mb-2">
+                    <h5 class="card-title" style="color: #388e3c;">Tratamientos Activos</h5>
+                    <h2 class="card-text fw-bold" style="color: #2e7d32;">{{ tratamientos_activos }}</h2>
+                    <a href="/tratamientos" class="btn btn-outline-success btn-sm mt-2">Ver tratamientos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm" style="background: #ffffff;">
+                <div class="card-header bg-primary text-white rounded-top">
+                    <h5 class="mb-0"><i class="bi bi-calendar-event"></i> Próximas Citas</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Hora</th>
+                                    <th>Mascota</th>
+                                    <th>Veterinario</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cita in proximas_citas %}
+                                <tr>
+                                    <td>{{ cita.hora }}</td>
+                                    <td>
+                                        <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Mascota" width="24" class="me-1">
+                                        {{ cita.mascota_nombre }}
+                                    </td>
+                                    <td>{{ cita.veterinario_nombre }}</td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">No hay citas próximas</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm" style="background: #ffffff;">
+                <div class="card-header bg-success text-white rounded-top">
+                    <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Tratamientos Urgentes</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Mascota</th>
+                                    <th>Tratamiento</th>
+                                    <th>Finaliza</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for tratamiento in tratamientos_urgentes %}
+                                <tr>
+                                    <td>
+                                        <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Mascota" width="24" class="me-1">
+                                        {{ tratamiento.mascota_nombre }}
+                                    </td>
+                                    <td>{{ tratamiento.nombre }}</td>
+                                    <td>{{ tratamiento.fecha_fin }}</td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">No hay tratamientos urgentes</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

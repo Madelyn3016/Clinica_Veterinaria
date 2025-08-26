@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2">Tratamientos</h1>
+            <p class="lead text-muted">Lista de tratamientos activos</p>
+        </div>
+        <a href="/tratamientos/nuevo" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i> Nuevo Tratamiento
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0">
+                    <thead class="table-primary">
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Descripción</th>
+                            <th scope="col">Duración</th>
+                            <th scope="col">Costo</th>
+                            <th scope="col">Mascota</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tratamiento in tratamientos %}
+                        <tr>
+                            <th scope="row">{{ tratamiento.id }}</th>
+                            <td>{{ tratamiento.nombre }}</td>
+                            <td>{{ tratamiento.descripcion|default('-', true) }}</td>
+                            <td>{{ tratamiento.duracion }}</td>
+                            <td>${{ "{:,.2f}".format(tratamiento.costo) }}</td>
+                            <td>{{ tratamiento.mascota_nombre }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

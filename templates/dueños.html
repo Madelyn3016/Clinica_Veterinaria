@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Dueños{% endblock %}  
+{% block content %}
+
+    <h1>Dueños</h1>
+    <p>Lista de dueños registrados en VetHappy</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dueño in dueños %}
+            <tr>
+                <td>{{ dueño.id }}</td>
+                <td>{{ dueño.nombre }}</td>
+                <td>{{ dueño.telefono }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/dueños/nuevo">Agregar nuevo dueño</a>
+
+{% endblock %}
